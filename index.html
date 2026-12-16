@@ -1,0 +1,78 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Computer Shortcuts Guide</title><style>
+:root{--bg:#08080d;--card:#12121e;--line:#27273c;--text:#f4f1e8;--muted:#aaa6ba;--gold:#d4af6a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#d4af6a26,transparent),radial-gradient(700px 400px at 0 110%,#2563eb33,transparent),var(--bg);color:var(--text)}
+.wrap{max-width:1140px;margin:auto;padding:0 22px}header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:#08080dbb;border-bottom:1px solid #ffffff14}.nav{display:flex;justify-content:space-between;padding:16px 0}.logo{font-weight:900;letter-spacing:.16em}.logo span{color:var(--gold)}
+.hero{padding:62px 0 18px;text-align:center}.kicker{color:var(--gold);letter-spacing:.3em;font-weight:800;font-size:13px}h1{font-size:clamp(40px,7vw,74px);margin:14px 0;line-height:1.03}h1 em{font-style:normal;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);max-width:720px;margin:auto;line-height:1.65;font-size:17px}
+.search{max-width:680px;margin:30px auto 0;display:flex;gap:10px}.search input{flex:1;background:#0d0d18;border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:#fff;font-size:16px;outline:none}.search input:focus{border-color:var(--gold);box-shadow:0 0 0 4px #d4af6a22}
+.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}.chip{background:#ffffff0d;border:1px solid #ffffff22;color:#fff;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:800}.chip.on{background:var(--gold);color:#171006;border-color:var(--gold)}
+.meta{text-align:center;color:var(--muted);margin:14px 0 22px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:20px}.card{background:linear-gradient(160deg,#151525,#0f0f1a);border:1px solid var(--line);border-radius:22px;padding:22px;transition:.3s;animation:rise .5s both}.card:hover{transform:translateY(-5px);border-color:#d4af6a88}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.cat{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.keys{margin:14px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}kbd{background:#1e1e30;border:1px solid #3a3a58;border-bottom-width:3px;border-radius:9px;padding:7px 11px;font-family:inherit;font-weight:800;font-size:14px}.plus{color:var(--muted)}
+.card h3{margin:0 0 6px;font-size:18px}.card p{color:var(--muted);line-height:1.55;margin:0 0 16px}.actions{display:flex;gap:8px}.mini{background:#ffffff0d;border:1px solid #ffffff22;color:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:800}.mini.fav{background:#d4af6a22;border-color:var(--gold);color:var(--gold)}
+.empty{text-align:center;color:var(--muted);padding:50px 0;display:none}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:26px 0 44px}.feat{background:#ffffff07;border:1px solid #ffffff14;border-radius:22px;padding:24px}.feat p{color:var(--muted);line-height:1.6}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--gold);color:#171006;font-weight:900;border-radius:999px;padding:14px 26px;transition:.4s;z-index:20}.toast.show{transform:translate(-50%,0)}
+footer{border-top:1px solid #ffffff14;color:var(--muted);padding:28px 0;text-align:center}
+@media(max-width:900px){.grid,.feats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid,.feats{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class='wrap nav'><div class=logo>SHORTCUTS<span> GUIDE</span></div><span id=favCount></span></div></header>
+<main class=wrap><div class=hero><div class=kicker>COMPUTER SHORTCUTS GUIDE</div><h1>Work faster, <em>touch the mouse less.</em></h1><p class=lead>The shortcuts that actually save time in Windows, your browser, YouTube and VS Code. Search, copy, and star your favourites — they are saved in your browser.</p>
+<div class=search><input id=q placeholder='Search shortcuts… try: screenshot, tab, comment, speed' aria-label='Search shortcuts'></div>
+<div class=cats id=cats></div><p class=meta id=meta></p></div>
+<div class=grid id=grid></div><div class=empty id=empty>No shortcuts match. Try a shorter search.</div>
+<div class=feats><div class=feat><h3>Learn five a week</h3><p>Star five shortcuts, use them daily, then star five more. Small habits compound into hours saved.</p></div><div class=feat><h3>Favourites saved</h3><p>Your starred shortcuts stay in this browser between visits, ready as a personal cheat sheet.</p></div><div class=feat><h3>Copy in one tap</h3><p>Copy any key combination to share with a friend or paste into your notes.</p></div></div>
+</main><footer>Computer Shortcuts Guide — open source under the MIT Licence. Free to use with credit.</footer><div class=toast id=toast>Copied</div>
+<script>
+const DATA=[
+['Windows','Win + Shift + S','Screenshot a region','Snip exactly the part of the screen you need.'],
+['Windows','Win + D','Show desktop','Minimise everything instantly; press again to restore.'],
+['Windows','Win + Tab','Task view','See all windows and virtual desktops.'],
+['Windows','Win + Arrow keys','Snap window','Snap left, right, maximise or minimise.'],
+['Windows','Win + V','Clipboard history','Paste anything you copied earlier.'],
+['Windows','Win + E','Open File Explorer','Jump straight to your files.'],
+['Windows','Win + L','Lock your PC','Lock before you walk away.'],
+['Windows','Alt + Tab','Switch app','Hold Alt, tap Tab to cycle windows.'],
+['Windows','Win + .','Emoji picker','Insert emoji and symbols anywhere.'],
+['Windows','Ctrl + Shift + Esc','Task Manager','Force-close a frozen app.'],
+['Browser','Ctrl + T','New tab','Open a fresh tab instantly.'],
+['Browser','Ctrl + Shift + T','Reopen closed tab','Bring back the tab you closed by accident.'],
+['Browser','Ctrl + L','Jump to address bar','Type a URL or search without the mouse.'],
+['Browser','Ctrl + Tab','Next tab','Cycle through open tabs.'],
+['Browser','Ctrl + F','Find on page','Search text inside the page.'],
+['Browser','Ctrl + D','Bookmark page','Save the page for later.'],
+['Browser','Ctrl + Shift + N','Incognito window','Browse privately in Chrome.'],
+['Browser','Ctrl + + / −','Zoom in and out','Ctrl + 0 resets zoom.'],
+['YouTube','K or Space','Play / pause','The fastest pause on YouTube.'],
+['YouTube','J / L','Back / forward 10 seconds','Skip intros and replays precisely.'],
+['YouTube','F','Fullscreen','Toggle fullscreen playback.'],
+['YouTube','M','Mute','Mute or unmute instantly.'],
+['YouTube','Shift + >','Speed up','Increase playback speed; Shift + < slows down.'],
+['YouTube','0 – 9','Jump to percentage','Press 5 for halfway, 0 for the start.'],
+['YouTube','C','Captions on/off','Toggle subtitles while watching.'],
+['YouTube','I','Miniplayer','Keep watching while you browse.'],
+['VS Code','Ctrl + P','Quick open file','Find and open any file by name.'],
+['VS Code','Ctrl + Shift + P','Command palette','Every command, searchable.'],
+['VS Code','Ctrl + /','Comment line','Toggle comments on selected lines.'],
+['VS Code','Alt + ↑ / ↓','Move line','Move the current line up or down.'],
+['VS Code','Shift + Alt + ↓','Duplicate line','Copy the line below itself.'],
+['VS Code','Ctrl + D','Select next match','Multi-cursor edit repeated words.'],
+['VS Code','Ctrl + `','Toggle terminal','Open the integrated terminal.'],
+['VS Code','F2','Rename symbol','Rename a variable everywhere safely.'],
+['VS Code','Ctrl + Shift + F','Search in files','Find text across the whole project.']];
+const $=id=>document.getElementById(id);let cat='All';
+let favs=new Set(JSON.parse(localStorage.getItem('shortcutFavs')||'[]'));
+const cats=['All','Favourites',...new Set(DATA.map(d=>d[0]))];
+$('cats').innerHTML=cats.map(c=>`<button class="chip ${c==='All'?'on':''}" data-c="${c}">${c}</button>`).join('');
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()});
+function keysHtml(keys){return keys.split(' + ').map(k=>`<kbd>${k}</kbd>`).join('<span class=plus>+</span>')}
+function render(){const q=$('q').value.trim().toLowerCase();
+const rows=DATA.map((d,i)=>({d,i})).filter(({d,i})=>(cat==='All'||(cat==='Favourites'?favs.has(i):d[0]===cat))&&(!q||d.join(' ').toLowerCase().includes(q)));
+$('grid').innerHTML=rows.map(({d,i},n)=>`<article class=card style="animation-delay:${n*30}ms"><div class=cat>${d[0]}</div><div class=keys>${keysHtml(d[1])}</div><h3>${d[2]}</h3><p>${d[3]}</p><div class=actions><button class=mini data-copy="${d[1]}">Copy keys</button><button class="mini ${favs.has(i)?'fav':''}" data-fav=${i}>${favs.has(i)?'★ Favourite':'☆ Favourite'}</button></div></article>`).join('');
+$('empty').style.display=rows.length?'none':'block';
+$('meta').textContent=rows.length+' of '+DATA.length+' shortcuts'+(cat==='Favourites'&&!favs.size?' — star some shortcuts first':'');
+$('favCount').textContent=favs.size?'★ '+favs.size+' favourites':'';
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){}toast('Copied: '+b.dataset.copy)});
+document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;favs.has(i)?favs.delete(i):favs.add(i);localStorage.setItem('shortcutFavs',JSON.stringify([...favs]));render()})}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+$('q').addEventListener('input',render);render();
+</script></body></html>
